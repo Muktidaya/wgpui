@@ -23,9 +23,11 @@ pub struct WgpuContext {
 
 /// Format-only features: each makes a texture format usable without altering
 /// anything that already works, so requesting them needs no decision from the
-/// application that cannot reach this constructor.
-const OPTIONAL_TEXTURE_FEATURES: wgpu::Features =
-    wgpu::Features::TEXTURE_FORMAT_16BIT_NORM.union(wgpu::Features::FLOAT32_FILTERABLE);
+/// application that cannot reach this constructor. BC is the block-compressed
+/// formats (BC1 to BC7), as GPU video codecs such as HAP store their frames.
+const OPTIONAL_TEXTURE_FEATURES: wgpu::Features = wgpu::Features::TEXTURE_FORMAT_16BIT_NORM
+    .union(wgpu::Features::FLOAT32_FILTERABLE)
+    .union(wgpu::Features::TEXTURE_COMPRESSION_BC);
 
 /// Timestamp queries, for an application that times its own GPU work: they
 /// cost nothing until it makes a query set.
